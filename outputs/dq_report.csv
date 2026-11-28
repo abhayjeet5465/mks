@@ -1,0 +1,52 @@
+file,issue,rows_affected,action,example,category
+sku_master.csv,SKUs with planned EOL,9,Forecast forced to 0 after EOL (rule 5),ELA-014,reference
+sku_master.csv,Planned launches,3,Ramp from Replaces_SKU level,,reference
+events_calendar.csv,Mixed date formats (YYYY-MM and YYYY-MM-DD),20,Parsed to month level,2019-02-05,format
+events_calendar.csv,Open-ended event (blank End_Date),1,Treated as permanent from start month,EV-052,format
+macro_indicators.csv,Duplicated month,1,Kept the last row,Date=2022-06,error
+macro_indicators.csv,Missing value: Vehicle_Inventory_Days,1,Linear interpolation,Date=2019-07,error
+macro_indicators.csv,Missing value: New_Vehicle_Orders_Index,1,Linear interpolation,Date=2023-08,error
+macro_indicators.csv,Missing value: Industrial_Util_Rate_Pct,1,Linear interpolation,Date=2021-02,error
+macro_indicators.csv,Missing value: Fuel_Price_Index,1,Linear interpolation,Date=2020-09,error
+macro_indicators.csv,Missing value: EV_Adoption_Index,1,Linear interpolation,Date=2024-11,error
+macro_indicators.csv,Auto_Production_YoY_Pct stored as fraction (2019),12,Multiplied by 100,Date=2019-01; Auto_Production_YoY_Pct=-0.015,error
+macro_indicators.csv,Decimal-shift outlier: ISM_Manufacturing_PMI,1,Set to NaN and interpolated,Date=2023-05; ISM_Manufacturing_PMI=4.79,error
+train.csv,"Duplicate Record_ID, exact reload",2950,Dropped older copy (rule 2),Record_ID=CEL-0000029,error
+train.csv,"Duplicate Record_ID, changed reload",732,Kept row with latest Load_Timestamp (rule 2),Record_ID=CEL-0000068; Units_Sold=131,error
+train.csv,Non-standard date format,9821,Parsed to YYYY-MM,Date=12/2020,format
+train.csv,Date out of range (e.g. 2062 typo for 2026),30,Fell back to Year/Month when it agrees with Load_Timestamp (+-3 months),Date=2062-09; Year=2026; Month=9,error
+train.csv,Year/Month disagree with Date,246,Rebuilt Year and Month from Date (rule 1),Date=2021-11; Year=2021; Month=12,error
+train.csv,Region spelling variant,6117,Mapped to 6 canonical regions,Region=north america,format
+train.csv,Sales channel spelling variant,3683,Mapped to 4 canonical channels,Sales_Channel=DIRECT OEM,format
+train.csv,Malformed SKU_ID,3683,Normalised to XXX-NNN,SKU_ID=BSS_001,format
+train.csv,"Customer name variant (case, spacing, Inc., typos)",2455,"Fuzzy-matched to 12 canonical names (difflib, cutoff 0.8)",Customer_Name=Solaris Automotive Inc.,format
+train.csv,Missing Product_Family,1228,Filled from sku_master,SKU_ID=BSS-001,error
+train.csv,Business_Unit contradicts sku_master,524,sku_master value used,SKU_ID=PMP-004; Business_Unit=Advanced Manufacturing,error
+train.csv,Missing SKU_Description,982,Filled from sku_master,SKU_ID=BSS-002,error
+train.csv,Missing Region,737,"Inferred for 736 rows: the (SKU, customer) region whose month is still empty",Record_ID=CEL-0000217; SKU_ID=BSS-001; Customer_Name=Helios Auto Parts,error
+train.csv,Region not inferable,1,Row dropped,Record_ID=CEL-0011941,error
+train.csv,Units with thousands separator,44,"Removed ',' and parsed","Units_Sold=2,440",format
+train.csv,Units written as '-',217,Treated as missing; recovered from revenue/price where possible,Record_ID=CEL-0001786; Units_Sold=-,error
+train.csv,Units blank,3327,Recovered from revenue/price where possible,Record_ID=CEL-0000088,error
+train.csv,Negative units,491,Sign error: absolute value taken,Record_ID=CEL-0001034; Units_Sold=-31,error
+train.csv,Negative revenue,491,Sign error: absolute value taken,Record_ID=CEL-0001034; Revenue_USD=-5891.55,error
+train.csv,Revenue blank,380,Recomputed as units x price,Record_ID=CEL-0000427,error
+train.csv,Europe price recorded in EUR (x0.89),506,Replaced by SKU-year USD reference price (rule 4),SKU_ID=BSS-001; Date=2022-01; Unit_Price_USD=584.51; price=656.75,error
+train.csv,Price recorded in cents (x100),614,Replaced by SKU-year reference price,SKU_ID=BSS-002; Date=2019-05; Unit_Price_USD=15222.0; price=152.22,error
+train.csv,India 2021 price x10 (currency error),385,Replaced by SKU-year reference price,SKU_ID=BSS-007; Date=2021-07; Unit_Price_USD=1334.8; price=133.48,error
+train.csv,Zero price on non-zero units,295,Replaced by SKU-year reference price,Record_ID=CEL-0000059; Units_Sold=115; Unit_Price_USD=0.0,error
+train.csv,Price deviates >3% from SKU-year reference,204,Replaced by SKU-year reference price (rule 4),SKU_ID=ELA-029; Date=2022-10; Unit_Price_USD=2099.35; price=2413.779,error
+train.csv,India 2021: units /10 alongside price x10,385,Units = revenue / true price (x10); confirmed by inventory_stockouts Shipped_Units,Record_ID=CEL-0003481; Units_Sold=9; Unit_Price_USD=1334.8; Revenue_USD=12013.2,error
+train.csv,Units x100 vs revenue,75,Units replaced by revenue/price (closer to series level),Record_ID=CEL-0001027; Units_Sold=2700; Revenue_USD=5131.35; Unit_Price_USD=190.05,error
+train.csv,Units x10 vs revenue,283,Units replaced by revenue/price (closer to series level),"Record_ID=CEL-0001321; Units_Sold=2,440; Revenue_USD=54050.88; Unit_Price_USD=221.52",error
+train.csv,Units /10 vs revenue,13,Units replaced by revenue/price (closer to series level),Record_ID=CEL-0032982; Units_Sold=7; Revenue_USD=16583.0; Unit_Price_USD=236.9,error
+train.csv,Revenue off by power of ten,422,Kept recorded units (closer to series level); revenue recomputed,Record_ID=CEL-0002803; Units_Sold=41; Revenue_USD=320267.4,error
+train.csv,Revenue does not reconcile with units x price,128,"Kept units, recomputed revenue",Record_ID=CEL-0000316; Units_Sold=42; Unit_Price_USD=628.17; Revenue_USD=23683.14,error
+train.csv,"Units missing, recovered from revenue",3164,units = revenue / price,Record_ID=CEL-0000088; Units_Sold=; Revenue_USD=65711.93,error
+train.csv,Units and revenue both missing,380,"Left missing (treated as unknown, not zero)",Record_ID=CEL-0000427,error
+train.csv,"Missing month inside series span (gap, not zero)",953,"Added as Is_Gap=True, demand NaN (rule 3)",Date=2024-09; SKU_ID=BSS-001; Region=Asia Pacific,error
+train.csv,Latin America ERP migration: units not migrated (2023-03..05),384,Kept as gap (unknown); imputed only for the model target,Date=2023-03; SKU_ID=BSS-001; Region=Latin America,event
+inventory_stockouts.csv,Shipped_Units differs from cleaned train units,32,Shipped taken from inventory_stockouts (third witness),Date=2021-08; SKU_ID=ELA-006; Region=India; shipped=40.0; Shipped_Units=35.0,check
+inventory_stockouts.csv,Stockout month missing in train,27,Shipped and demand filled from inventory_stockouts,Date=2025-07; SKU_ID=BSS-058; Region=Europe,error
+train.csv,Stockout month: shipped below demand,5830,demand = Requested_Units (unconstrained),Date=2022-09; SKU_ID=BSS-001; Region=Europe,event
+train.csv,Month after stockout includes back-orders,1054,demand = shipped - carried-in back-orders,Date=2022-10; SKU_ID=BSS-001; Region=Europe,event

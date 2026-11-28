@@ -1,0 +1,10 @@
+data/*.csv
+*.zip
+*.pdf
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+outputs/_cache/
+.streamlit/secrets.toml
+BUILD_PLAN.md

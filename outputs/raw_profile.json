@@ -1,0 +1,48 @@
+{
+ "rows": 248248,
+ "duplicate_record_ids": 3682,
+ "region_labels": 31,
+ "channel_labels": 17,
+ "customer_labels": 220,
+ "sku_labels": 2659,
+ "date_formats": 7,
+ "missing_region": 745,
+ "missing_family": 1252,
+ "missing_description": 996,
+ "missing_units": 3580,
+ "negative_units": 497,
+ "units_by_year": {
+  "2019": 1369119.0,
+  "2020": 1125729.0,
+  "2021": 1591968.0,
+  "2022": 1508504.0,
+  "2023": 1564948.0,
+  "2024": 1782952.0,
+  "2025": 1840798.0,
+  "2026": 1487612.0
+ },
+ "after": {
+  "rows": 244565,
+  "duplicate_record_ids": 0,
+  "region_labels": 6,
+  "channel_labels": 4,
+  "customer_labels": 12,
+  "sku_labels": 598,
+  "date_formats": 1,
+  "missing_region": 0,
+  "missing_family": 0,
+  "missing_description": 0,
+  "missing_units": 1310,
+  "negative_units": 0,
+  "units_by_year": {
+   "2019": 1329177.0,
+   "2020": 1065733.0,
+   "2021": 1544422.0,
+   "2022": 1447392.0,
+   "2023": 1511338.0,
+   "2024": 1706550.0,
+   "2025": 1675309.0,
+   "2026": 1444574.0
+  }
+ }
+}
