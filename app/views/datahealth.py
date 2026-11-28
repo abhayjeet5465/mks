@@ -2,6 +2,7 @@ import json
 
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 
 from common import NAVY, ORANGE, ctx, fmt
@@ -18,10 +19,17 @@ def page():
     c[3].metric("Clean Date-SKU-Region rows", f"{rp['after']['rows']:,}")
 
     st.subheader("Issues by file (rows affected, log scale)")
-    fig = px.bar(dq.sort_values("rows_affected"), x="rows_affected", y="issue", color="file", orientation="h",
-                 log_x=True, height=max(420, 18 * len(dq)), hover_data=["action", "example"])
-    fig.update_layout(margin=dict(l=10, r=10, t=10, b=10), yaxis_title=None, xaxis_title="Rows affected (log)",
-                      legend=dict(orientation="h", y=-0.08))
+    q = dq.sort_values("rows_affected")
+    pal = dict(zip(sorted(q.file.unique()), ["#1f4e79", "#e07b00", "#2e7d32", "#8e44ad", "#c0392b", "#7f8c8d"]))
+    fig = go.Figure()
+    for fname, g in q.groupby("file", sort=False):
+        fig.add_trace(go.Bar(x=g.rows_affected, y=g.issue, orientation="h", name=fname, marker_color=pal[fname],
+                             width=0.8, customdata=g[["action", "example"]],
+                             hovertemplate="%{y}: %{x:,} rows<br>%{customdata[0]}<br>e.g. %{customdata[1]}<extra></extra>"))
+    fig.update_layout(height=max(420, 20 * len(q)), margin=dict(l=10, r=10, t=10, b=10), barmode="overlay",
+                      xaxis=dict(type="log", title="Rows affected (log)"),
+                      yaxis=dict(categoryorder="array", categoryarray=list(q.issue), title=None),
+                      legend=dict(orientation="h", y=-0.06))
     st.plotly_chart(fig, use_container_width=True)
 
     left, right = st.columns([1, 1])

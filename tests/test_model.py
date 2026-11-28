@@ -83,11 +83,15 @@ def test_quantiles_ordered(fc):
 
 
 def test_hierarchy_adds_up(fc, sub):
-    """Bottom-up P50: every aggregate the dashboard shows is a sum of the submission rows."""
-    assert fc.Units_Sold_Forecast.sum() == sub.Units_Sold_Forecast.sum()
-    fam = fc.groupby("family").Units_Sold_Forecast.sum().sum()
-    reg = fc.groupby("Region").Units_Sold_Forecast.sum().sum()
-    assert fam == reg == sub.Units_Sold_Forecast.sum()
+    """Bottom-up P50: the submission is the rounded P50 of the forecast table, row for row, and every
+    family/region aggregate in the dashboard equals the sum of its submission rows."""
+    j = sub.merge(fc[["Date", "SKU_ID", "Region", "P50", "Product_Family"]], on=["Date", "SKU_ID", "Region"],
+                  validate="one_to_one")
+    assert len(j) == len(sub) and (j.Units_Sold_Forecast == np.round(j.P50).astype(int)).all()
+    m = pd.read_csv(OUT / "sku_master_clean.csv").set_index("SKU_ID").Product_Family
+    by_master = sub.groupby(sub.SKU_ID.map(m)).Units_Sold_Forecast.sum()
+    by_dash = fc.groupby("Product_Family").Units_Sold_Forecast.sum()
+    pd.testing.assert_series_equal(by_master.sort_index(), by_dash.sort_index(), check_names=False)
 
 
 def test_orion_shutdown_applied(fc):
@@ -105,6 +109,22 @@ def test_model_beats_baselines_every_horizon():
     m = met[(met.origin == "all") & (met.dim == "hb")].pivot(index="key", columns="model", values="wape")
     base = m[["snaive", "ma12", "tsb", "sba", "cycle"]].min(axis=1)
     assert (m["final"] < base).all()
+
+
+def test_model_beats_baselines_in_every_origin_and_bucket():
+    b = pd.read_parquet(OUT / "backtest_predictions.parquet")
+    b["hb"] = pd.cut(b.h, [0, 6, 12, 19])
+    for (o, hb), g in b.groupby(["origin", "hb"], observed=True):
+        w = lambda c: np.abs(g[c] - g.actual).sum() / g.actual.sum()  # noqa: E731
+        best = min(w(c) for c in ["pred_cycle", "pred_snaive", "pred_ma12", "pred_tsb", "pred_sba"])
+        assert w("pred_final") < best, (o, hb)
+
+
+def test_rule6_cycle_changes_detected_on_real_data():
+    cyc = pd.read_csv(OUT / "cycles.csv")
+    reg = pd.read_csv(OUT / "anomaly_register.csv")
+    assert {1, 2, 3} <= set(cyc.cycle_k)                       # monthly, bi-monthly and quarterly customers
+    assert (reg.Type == "Ordering-cycle change").sum() > 0     # and the cycle changes over time
 
 
 def test_insights_are_computed():

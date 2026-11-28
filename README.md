@@ -8,6 +8,9 @@ for every row of `test.csv` (2026-11 → 2028-05) and serves a Streamlit dashboa
 
 ![Executive overview](docs/screenshots/overview.png)
 
+**Deck:** [docs/deck.pdf](docs/deck.pdf) (10 slides, generated from `outputs/` by `notebooks/make_deck.py`).
+**Video:** to be added. **Live app:** to be added after Streamlit Community Cloud deploy.
+
 ## Results (rolling-origin backtest, 19-month horizon)
 
 Origins 2024-03, 2024-10 and 2025-03 (the last one truncated at 2026-10). Each origin retrains on data
@@ -29,9 +32,22 @@ before it. Actuals are unconstrained demand. WAPE = Σ|forecast − actual| / Σ
 | 7–12 months | 27.9% | 32.2% |
 | 13–19 months | 28.8% | 31.3% |
 
-- P10–P90 coverage after calibration: 81% on every origin (target 80%).
-- Bias by origin: −9.1% (2024-03), −2.4% (2024-10), +3.0% (2025-03). The 2024 growth spurt was under-forecast from the 2024-03 origin.
+| Origin | Final WAPE | Best baseline WAPE | Final bias | P10–P90 coverage |
+|---|---|---|---|---|
+| A 2024-03 (experiments + calibration fitted here) | 27.1% | 31.9% | −9.1% | 81.2% |
+| B 2024-10 (experiments selected here) | 27.0% | 30.5% | −2.4% | 81.3% |
+| **C 2025-03 (untouched hold-out, truncated at 2026-10)** | **28.8%** | **31.8%** | **+3.0%** | **80.7%** |
+
+- The final model beats the best baseline in every horizon bucket **within every origin** (tested in
+  `test_model_beats_baselines_in_every_origin_and_bucket`). At single horizons it loses 7 of 57 times, all at
+  13–19 months ahead from origins B and C (worst: origin C, month 14, 30.2% vs 27.5% for the cycle-aware naive).
+  Long horizons are where a planner should lean on the P10–P90 band.
+- Origin C is the honest hold-out: no experiment choice or calibration used it.
+- Bias swings from −9.1% (the 2024 growth year, seen from 2024-03) to +3.0%; pooled it is −2.9%.
 - Ablations in `outputs/experiments.csv`: dropping macro features costs 1.0 point of WAPE and dropping the ordering-cycle features costs 0.2 points.
+- Why the next 12 months are flat (−1.5% units): the forecast reverts to the trailing 12-month level, and
+  the New Vehicle Orders index, which leads demand by 1–2 months, averages 4.8% lower over the next 12
+  months than the last 12. EOL, lost accounts and the Orion shutdown also remove volume.
 
 ## What is in it
 
@@ -99,5 +115,13 @@ no feature changes.
   but a strict version would rebuild the target at every origin.
 - Launches have only 30 historical ramp series, so their P10/P90 are rule-of-thumb (0.5× and 1.6× P50).
 - The full pipeline takes about 25 minutes on 8 cores, above the 10-minute goal; the quantile models are the slow part.
+
+## Verification
+
+- `pytest -q`: 66 tests covering the 7 rules, cleaning fixtures, anomaly fixes, leakage, the submission
+  contract, hierarchy, per-origin backtest wins, insight cards, and every dashboard view with and without filters.
+- Fresh clone → install → `python -m ctower.pipeline` → `pytest -q` reproduces `outputs/submission.csv`.
+- `docs/spot_checks.md`: 10 random anomaly rows and 10 random forecast rows traced back to the raw data.
+- No metric is typed into the app; every number is read from `outputs/`.
 
 See `AI_USAGE.md` for how AI tools were used and `docs/QA.md` for design questions.

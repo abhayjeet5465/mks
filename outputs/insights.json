@@ -2,7 +2,7 @@
  {
   "id": "drivers",
   "title": "New Vehicle Orders lead demand by 1-2 months",
-  "finding": "New Vehicle Orders is the strongest leading indicator for all 7 families (r = 0.79 to 0.95, lag 1-2 months). The lag is stable between 2020-22 and 2023-26 for only 1 of 7 families: in the calmer 2023-26 period correlations weaken (median r 0.66) and lags drift.",
+  "finding": "New Vehicle Orders is the strongest leading indicator for all 7 families (r = 0.79 to 0.95, lag 1-2 months). The lag is stable between 2020-22 and 2023-26 for only 1 of 7 families: in the calmer 2023-26 period correlations weaken (median r 0.66) and the best lag drifts to 0-6 months.",
   "evidence": {
    "table": [
     {
@@ -71,8 +71,8 @@
    ]
   },
   "action": "Use the orders index as a 1-2 month early-warning signal for production plans, but do not hard-code a fixed lag: re-estimate it quarterly.",
-  "impact_usd": 169291703.60413736,
-  "impact_label": "Revenue at stake over 12 months if PMI drops 3 points (YoY sensitivity)"
+  "impact_usd": 137264303.97776613,
+  "impact_label": "Revenue at stake over 12 months if New Vehicle Orders fall 5% YoY (measured sensitivity)"
  },
  {
   "id": "ev",
@@ -118,13 +118,13 @@
    }
   },
   "action": "Shift capacity and supplier contracts from ICE-only lines to EV parts; review ICE tooling renewals before committing capex.",
-  "impact_usd": 222128679.0106573,
-  "impact_label": "EV-part revenue in the next 12 months"
+  "impact_usd": 17330585.647301435,
+  "impact_label": "ICE-only revenue lost next 12 vs last 12 months (capacity to redeploy)"
  },
  {
   "id": "stockouts",
   "title": "Stockouts hid real demand",
-  "finding": "5,830 listed stockout months: 95,150 units requested but not shipped on time; 81,827 units ($82,576,527) were lost for good and 17% of the shortfall was recovered as back-orders. Semiconductor allocation caused 67% of lost units. We also detected 317 unlisted stockout months (dip + catch-up) worth about 4,955 units.",
+  "finding": "5,830 listed stockout months: 98,713 units could not ship in the month due; 81,827 of them ($82,576,527) were lost for good and only 17% were recovered as back-orders. Semiconductor allocation caused 67% of lost units. We also detected 317 unlisted stockout months (dip + catch-up) worth about 4,955 units.",
   "evidence": {
    "table": [
     {
@@ -197,9 +197,9 @@
     }
    ]
   },
-  "action": "Do not pre-build inventory for the +4.5% (2027) and +4.0% (2028) rises; plan a pull-forward only when a rise is announced at >= 8%.",
-  "impact_usd": 40330638.62211562,
-  "impact_label": "Inventory value avoided if a 9%-style pull-forward were wrongly assumed for Nov-Dec 2026"
+  "action": "Do not pre-build inventory for the +4.5% (2027) and +4.0% (2028) rises. Plan a pull-forward only for rises well above 5%: the one observed case was +9%, so treat that threshold as indicative.",
+  "impact_usd": 25251459.841676366,
+  "impact_label": "Revenue pulled forward into Nov-Dec 2022 by the +9% rise"
  },
  {
   "id": "orion",
@@ -345,12 +345,12 @@
   },
   "action": "Review these 10 with sales every month and buy to P90 only where the lead time is long.",
   "impact_usd": 27649748.345566876,
-  "impact_label": "P10-P90 range in $ for the top 10"
+  "impact_label": "Dollars at risk, (P90 - P10) x price, top 10 SKU-regions"
  },
  {
   "id": "growth",
   "title": "Growth hotspots for the next 12 months",
-  "finding": "Total demand moves from 1,704,481 units (last 12 months) to 1,679,527 (next 12, -1.5%). Largest gain: Brake & Safety Systems in Latin America (+1,324 units, +3%); largest drop: Powertrain Components in India (-2,749 units, -6%).",
+  "finding": "Total demand moves from 1,704,481 units (last 12 months) to 1,679,527 (next 12, -1.5%). Largest gain: Brake & Safety Systems in Latin America (+1,324 units, +3%); largest drop: Powertrain Components in India (-2,749 units, -6%). Why flat-to-down: the New Vehicle Orders index, which leads demand by 1-2 months, averages 100.2 over the next 12 months vs 105.2 over the last 12 (-4.8%), and EOL, lost accounts and the Orion shutdown remove volume.",
   "evidence": {
    "table": [
     {

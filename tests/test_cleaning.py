@@ -120,6 +120,15 @@ def test_rule4_one_price_per_sku_month(hist):
     assert (h.groupby(["SKU_ID", "Date"]).price.nunique() == 1).all()
 
 
+def test_rule4_prices_change_only_in_january_or_surcharge(hist):
+    """Rule 4: a SKU's price changes only on 1 January, apart from the listed H2-2022 surcharge."""
+    h = hist.dropna(subset=["price"]).groupby(["SKU_ID", "Date"]).price.first().reset_index()
+    h["prev"] = h.groupby("SKU_ID").price.shift()
+    changed = h[h.prev.notna() & ((h.price / h.prev - 1).abs() > 1e-6)]
+    ok = changed.Date.str.endswith("-01") | changed.Date.isin(["2022-07", "2023-01"])
+    assert len(changed) and ok.all(), changed[~ok].head()
+
+
 def test_rule7_demand_is_unconstrained(hist):
     s = hist[hist.Is_Stockout]
     assert (s.demand == s.Requested_Units).all()

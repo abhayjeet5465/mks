@@ -8,11 +8,11 @@ from common import GREY, NAVY, ORANGE, apply, ctx, download
 def page():
     d, sel = ctx()
     st.title("Anomaly monitor")
-    reg = apply(d["register"], sel, {"Customer_Name": "Customer"})
     h = apply(d["hist"], sel)
-    if sel.get("Product_Family"):
-        reg = reg[reg.SKU_ID.isin(h.SKU_ID.unique())]
-    cat = st.radio("Category", ["All", "event (real, kept and modelled)", "error (fixed)"], horizontal=True)
+    keys = h[["SKU_ID", "Region"]].drop_duplicates()
+    reg = d["register"].merge(keys, on=["SKU_ID", "Region"])  # family/channel/customer filters act via the series
+    cat = st.radio("Category", ["All", "event (real, kept and modelled)", "error (fixed)",
+                                "master-data (reference contradicts transactions)"], horizontal=True)
     if cat != "All":
         reg = reg[reg.Category == cat.split(" ")[0]]
     types = sorted(reg.Type.unique())
@@ -23,7 +23,7 @@ def page():
     c[0].metric("Flagged points", f"{len(r):,}")
     c[1].metric("Types", r.Type.nunique())
     c[2].metric("Real events", f"{(r.Category == 'event').sum():,}")
-    c[3].metric("Errors fixed", f"{(r.Category == 'error').sum():,}")
+    c[3].metric("Errors fixed / master-data", f"{(r.Category == 'error').sum():,} / {(r.Category == 'master-data').sum():,}")
 
     tot = h.groupby("Date").demand.sum().reset_index()
     cnt = r.groupby(["Date", "Type"]).size().reset_index(name="count")

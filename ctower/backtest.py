@@ -19,7 +19,7 @@ ORIGINS = {"A": "2024-03", "B": "2024-10", "C": "2025-03"}
 STEP = 3
 FIRST_ORIGIN = 24  # 2021-01: 24 months of history for every feature
 CYCLE_FEATS = ["phase_prob", "cycle_exp", "cycle_k", "cycle_acc"]
-FINAL = dict(blend_w=0.5, drop=(), rounds=300, lgb={})
+FINAL = dict(blend_w=0.7, drop=(), rounds=300, lgb={})  # chosen by the experiments log
 BASELINES = ["pred_snaive", "pred_ma12", "pred_tsb", "pred_sba", "pred_cycle"]
 HB = [0, 6, 12, 19]
 
