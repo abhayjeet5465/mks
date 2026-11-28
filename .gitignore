@@ -8,3 +8,4 @@ __pycache__/
 outputs/_cache/
 .streamlit/secrets.toml
 BUILD_PLAN.md
+!docs/deck.pdf
