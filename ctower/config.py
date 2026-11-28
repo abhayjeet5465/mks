@@ -33,5 +33,6 @@ CHANNEL_MAP = {
 SURCHARGE = {"start": "2022-07", "end": "2022-12", "factor": 1.06}
 INDIA_FX_ERROR_YEAR = "2021"  # India prices recorded x10 in 2021 (verified in profiling)
 
-LGB_THREADS = 2
+import os
+LGB_THREADS = min(8, os.cpu_count() or 2)  # plan assumed 2 cores; use what the machine has
 SEED = 42

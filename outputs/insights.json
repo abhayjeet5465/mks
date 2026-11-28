@@ -1,0 +1,698 @@
+[
+ {
+  "id": "drivers",
+  "title": "New Vehicle Orders lead demand by 1-2 months",
+  "finding": "New Vehicle Orders is the strongest leading indicator for all 7 families (r = 0.79 to 0.95, lag 1-2 months). The lag is stable between 2020-22 and 2023-26 for only 1 of 7 families: in the calmer 2023-26 period correlations weaken (median r 0.66) and lags drift.",
+  "evidence": {
+   "table": [
+    {
+     "family": "Hydraulic Systems",
+     "lag": 2,
+     "r": 0.95,
+     "lag_2020-22": 2.0,
+     "r_2020-22": 0.98,
+     "lag_2023-26": 5.0,
+     "r_2023-26": 0.91
+    },
+    {
+     "family": "Electrical Assemblies",
+     "lag": 2,
+     "r": 0.94,
+     "lag_2020-22": 2.0,
+     "r_2020-22": 0.96,
+     "lag_2023-26": 4.0,
+     "r_2023-26": 0.81
+    },
+    {
+     "family": "Precision Machined Parts",
+     "lag": 2,
+     "r": 0.93,
+     "lag_2020-22": 2.0,
+     "r_2020-22": 0.96,
+     "lag_2023-26": 6.0,
+     "r_2023-26": 0.79
+    },
+    {
+     "family": "Powertrain Components",
+     "lag": 2,
+     "r": 0.91,
+     "lag_2020-22": 2.0,
+     "r_2020-22": 0.93,
+     "lag_2023-26": 4.0,
+     "r_2023-26": 0.66
+    },
+    {
+     "family": "Thermal Management",
+     "lag": 1,
+     "r": 0.88,
+     "lag_2020-22": 1.0,
+     "r_2020-22": 0.92,
+     "lag_2023-26": 6.0,
+     "r_2023-26": 0.66
+    },
+    {
+     "family": "Chassis & Structural",
+     "lag": 2,
+     "r": 0.84,
+     "lag_2020-22": 2.0,
+     "r_2020-22": 0.93,
+     "lag_2023-26": 0.0,
+     "r_2023-26": -0.41
+    },
+    {
+     "family": "Brake & Safety Systems",
+     "lag": 1,
+     "r": 0.79,
+     "lag_2020-22": 1.0,
+     "r_2020-22": 0.9,
+     "lag_2023-26": 0.0,
+     "r_2023-26": -0.7
+    }
+   ]
+  },
+  "action": "Use the orders index as a 1-2 month early-warning signal for production plans, but do not hard-code a fixed lag: re-estimate it quarterly.",
+  "impact_usd": 169291703.60413736,
+  "impact_label": "Revenue at stake over 12 months if PMI drops 3 points (YoY sensitivity)"
+ },
+ {
+  "id": "ev",
+  "title": "The shift from ICE to EV continues",
+  "finding": "EV parts grew from 0.0% of units in 2019 to 9.8% in the last 12 months and 11.3% in the next 12; ICE-only parts fell from 24.1% to 11.9%. Biggest gainer: BSS-012 (+2,600 units); biggest loser: PTC-005 (-2,508 units).",
+  "evidence": {
+   "table": [
+    {
+     "powertrain": "EV",
+     "2019": 0.0,
+     "last 12m": 9.8,
+     "next 12m": 11.3,
+     "full forecast": 11.4
+    },
+    {
+     "powertrain": "ICE",
+     "2019": 24.1,
+     "last 12m": 13.1,
+     "next 12m": 11.9,
+     "full forecast": 11.8
+    },
+    {
+     "powertrain": "Universal",
+     "2019": 75.9,
+     "last 12m": 77.1,
+     "next 12m": 76.8,
+     "full forecast": 76.8
+    }
+   ],
+   "gainers": {
+    "BSS-012": 2600.0,
+    "ELA-017": 1228.0,
+    "THM-011": 1179.0,
+    "PMP-019": 832.0,
+    "BSS-071": 736.0
+   },
+   "losers": {
+    "PTC-005": -2508.0,
+    "PTC-021": -2136.0,
+    "PMP-003": -1753.0,
+    "BSS-008": -956.0,
+    "PTC-011": -792.0
+   }
+  },
+  "action": "Shift capacity and supplier contracts from ICE-only lines to EV parts; review ICE tooling renewals before committing capex.",
+  "impact_usd": 222128679.0106573,
+  "impact_label": "EV-part revenue in the next 12 months"
+ },
+ {
+  "id": "stockouts",
+  "title": "Stockouts hid real demand",
+  "finding": "5,830 listed stockout months: 95,150 units requested but not shipped on time; 81,827 units ($82,576,527) were lost for good and 17% of the shortfall was recovered as back-orders. Semiconductor allocation caused 67% of lost units. We also detected 317 unlisted stockout months (dip + catch-up) worth about 4,955 units.",
+  "evidence": {
+   "table": [
+    {
+     "Reason": "Semiconductor allocation",
+     "lost_units": 55137
+    },
+    {
+     "Reason": "Logistics delay",
+     "lost_units": 7095
+    },
+    {
+     "Reason": "Capacity constraint",
+     "lost_units": 6588
+    },
+    {
+     "Reason": "Supplier quality hold",
+     "lost_units": 6528
+    },
+    {
+     "Reason": "Tooling breakdown",
+     "lost_units": 6479
+    }
+   ]
+  },
+  "action": "Train on unconstrained demand (done) and hold P90 safety stock on Electrical Assemblies semiconductor parts.",
+  "impact_usd": 82576526.5572,
+  "impact_label": "Revenue lost to stockouts 2019-2026"
+ },
+ {
+  "id": "early_buying",
+  "title": "Early buying only follows big price rises",
+  "finding": "Before the +9% rise of Jan 2023, Nov-Dec orders ran +14.8% above normal and January -5.2%. For rises of 2.0%-5.0% the Nov-Dec effect averaged only -2.5%. The forecast for Nov-Dec 2026 (ahead of +4.5%) is 279,834 units vs 256,462 a year earlier, and Jan 2027 135,098 vs 127,797.",
+  "evidence": {
+   "table": [
+    {
+     "year": 2020,
+     "pct": 0.02,
+     "nov_dec_uplift": -0.031,
+     "jan_dip": -0.017
+    },
+    {
+     "year": 2022,
+     "pct": 0.05,
+     "nov_dec_uplift": -0.128,
+     "jan_dip": -0.072
+    },
+    {
+     "year": 2023,
+     "pct": 0.09,
+     "nov_dec_uplift": 0.148,
+     "jan_dip": -0.052
+    },
+    {
+     "year": 2024,
+     "pct": 0.045,
+     "nov_dec_uplift": 0.003,
+     "jan_dip": 0.043
+    },
+    {
+     "year": 2025,
+     "pct": 0.037,
+     "nov_dec_uplift": 0.035,
+     "jan_dip": 0.057
+    },
+    {
+     "year": 2026,
+     "pct": 0.037,
+     "nov_dec_uplift": -0.003,
+     "jan_dip": 0.017
+    }
+   ]
+  },
+  "action": "Do not pre-build inventory for the +4.5% (2027) and +4.0% (2028) rises; plan a pull-forward only when a rise is announced at >= 8%.",
+  "impact_usd": 40330638.62211562,
+  "impact_label": "Inventory value avoided if a 9%-style pull-forward were wrongly assumed for Nov-Dec 2026"
+ },
+ {
+  "id": "orion",
+  "title": "Orion Driveline NA shutdown (Jul-Aug 2027)",
+  "finding": "The 2023 Nexon Motor Group strike cut ordering to 25% of expected across 50 series. Using that measured ratio as a template, the Orion shutdown removes 4,389 units ($3,586,210) from 62 Orion North America series in Jul-Aug 2027.",
+  "evidence": {
+   "table": [
+    {
+     "Date": "2027-07",
+     "P50": 537.0,
+     "Revenue_P50": 419818.0
+    },
+    {
+     "Date": "2027-08",
+     "P50": 888.0,
+     "Revenue_P50": 744654.0
+    }
+   ]
+  },
+  "action": "Cut Orion NA production for Jul-Aug 2027 and re-use the slot for maintenance; confirm the restart date with Orion by Q1 2027.",
+  "impact_usd": 3586209.822138366,
+  "impact_label": "Revenue removed from Jul-Aug 2027"
+ },
+ {
+  "id": "lifecycle",
+  "title": "Launches and EOL move demand between SKUs",
+  "finding": "3 planned launches add 3,993 units ($6,318,512) by May 2028, ramping along a curve learned from 30 past launch series (month 1 = 10% of plateau, month 6 = 86%). EOL removes 4,626 units the model would otherwise have forecast.",
+  "evidence": {
+   "table": [
+    {
+     "SKU_ID": "PMP-020",
+     "units": 1782.0,
+     "revenue": 2408634.0,
+     "regions": 4,
+     "replaces": "PMP-003",
+     "launch": "2027-06"
+    },
+    {
+     "SKU_ID": "PTC-029",
+     "units": 1352.0,
+     "revenue": 3422639.0,
+     "regions": 3,
+     "replaces": "PTC-005",
+     "launch": "2027-03"
+    },
+    {
+     "SKU_ID": "THM-012",
+     "units": 859.0,
+     "revenue": 487239.0,
+     "regions": 3,
+     "replaces": "THM-001",
+     "launch": "2027-10"
+    }
+   ],
+   "ramp": [
+    0.1,
+    0.34394904458598724,
+    0.5346534653465347,
+    0.5616335706257025,
+    0.5616335706257025,
+    0.8571428571428572
+   ],
+   "fade": [
+    0.6435331230283912,
+    0.5756457564575647,
+    0.5152332697242876,
+    0.41645860381504046,
+    0.0,
+    0.0
+   ]
+  },
+  "action": "Release launch tooling and first buys on the learned ramp, not at full rate; run down predecessor stock to zero by its EOL month.",
+  "impact_usd": 6318512.279997002,
+  "impact_label": "Launch revenue to May 2028"
+ },
+ {
+  "id": "risk",
+  "title": "Top 10 SKU-regions by dollars at risk",
+  "finding": "The top 10 SKU-regions hold $27,649,748 of P10-P90 range (1.4% of the total); the largest is ELA-027 in India ($3,958,760).",
+  "evidence": {
+   "table": [
+    {
+     "SKU_ID": "ELA-027",
+     "Region": "India",
+     "risk_usd": 3958760.0,
+     "p50": 1805.0
+    },
+    {
+     "SKU_ID": "PTC-061",
+     "Region": "Latin America",
+     "risk_usd": 2917520.0,
+     "p50": 2242.0
+    },
+    {
+     "SKU_ID": "THM-061",
+     "Region": "Europe",
+     "risk_usd": 2752894.0,
+     "p50": 1898.0
+    },
+    {
+     "SKU_ID": "PTC-050",
+     "Region": "Asia Pacific",
+     "risk_usd": 2730546.0,
+     "p50": 1877.0
+    },
+    {
+     "SKU_ID": "PMP-068",
+     "Region": "Latin America",
+     "risk_usd": 2619645.0,
+     "p50": 1942.0
+    },
+    {
+     "SKU_ID": "ELA-069",
+     "Region": "Asia Pacific",
+     "risk_usd": 2599279.0,
+     "p50": 1332.0
+    },
+    {
+     "SKU_ID": "PTC-001",
+     "Region": "Europe",
+     "risk_usd": 2576610.0,
+     "p50": 427.0
+    },
+    {
+     "SKU_ID": "HYD-001",
+     "Region": "Asia Pacific",
+     "risk_usd": 2529308.0,
+     "p50": 448.0
+    },
+    {
+     "SKU_ID": "THM-061",
+     "Region": "India",
+     "risk_usd": 2498994.0,
+     "p50": 1303.0
+    },
+    {
+     "SKU_ID": "THM-064",
+     "Region": "Asia Pacific",
+     "risk_usd": 2466193.0,
+     "p50": 2172.0
+    }
+   ]
+  },
+  "action": "Review these 10 with sales every month and buy to P90 only where the lead time is long.",
+  "impact_usd": 27649748.345566876,
+  "impact_label": "P10-P90 range in $ for the top 10"
+ },
+ {
+  "id": "growth",
+  "title": "Growth hotspots for the next 12 months",
+  "finding": "Total demand moves from 1,704,481 units (last 12 months) to 1,679,527 (next 12, -1.5%). Largest gain: Brake & Safety Systems in Latin America (+1,324 units, +3%); largest drop: Powertrain Components in India (-2,749 units, -6%).",
+  "evidence": {
+   "table": [
+    {
+     "Region": "India",
+     "Product_Family": "Powertrain Components",
+     "last12": 45425.0,
+     "next12": 42676.143,
+     "change": -2748.857,
+     "pct": -0.061
+    },
+    {
+     "Region": "North America",
+     "Product_Family": "Powertrain Components",
+     "last12": 42461.0,
+     "next12": 40066.498,
+     "change": -2394.502,
+     "pct": -0.056
+    },
+    {
+     "Region": "Asia Pacific",
+     "Product_Family": "Powertrain Components",
+     "last12": 46468.0,
+     "next12": 44080.104,
+     "change": -2387.896,
+     "pct": -0.051
+    },
+    {
+     "Region": "Europe",
+     "Product_Family": "Powertrain Components",
+     "last12": 40118.0,
+     "next12": 38135.554,
+     "change": -1982.446,
+     "pct": -0.049
+    },
+    {
+     "Region": "North America",
+     "Product_Family": "Precision Machined Parts",
+     "last12": 51528.0,
+     "next12": 49719.369,
+     "change": -1808.631,
+     "pct": -0.035
+    },
+    {
+     "Region": "North America",
+     "Product_Family": "Hydraulic Systems",
+     "last12": 40410.0,
+     "next12": 38760.11,
+     "change": -1649.89,
+     "pct": -0.041
+    },
+    {
+     "Region": "Europe",
+     "Product_Family": "Hydraulic Systems",
+     "last12": 38142.0,
+     "next12": 36587.393,
+     "change": -1554.607,
+     "pct": -0.041
+    },
+    {
+     "Region": "Asia Pacific",
+     "Product_Family": "Hydraulic Systems",
+     "last12": 38473.0,
+     "next12": 36992.519,
+     "change": -1480.481,
+     "pct": -0.038
+    },
+    {
+     "Region": "Latin America",
+     "Product_Family": "Hydraulic Systems",
+     "last12": 31526.0,
+     "next12": 30231.291,
+     "change": -1294.709,
+     "pct": -0.041
+    },
+    {
+     "Region": "Latin America",
+     "Product_Family": "Powertrain Components",
+     "last12": 32676.0,
+     "next12": 31446.492,
+     "change": -1229.508,
+     "pct": -0.038
+    },
+    {
+     "Region": "Asia Pacific",
+     "Product_Family": "Precision Machined Parts",
+     "last12": 45737.0,
+     "next12": 44523.613,
+     "change": -1213.387,
+     "pct": -0.027
+    },
+    {
+     "Region": "Europe",
+     "Product_Family": "Electrical Assemblies",
+     "last12": 35242.0,
+     "next12": 34047.975,
+     "change": -1194.025,
+     "pct": -0.034
+    },
+    {
+     "Region": "North America",
+     "Product_Family": "Thermal Management",
+     "last12": 49326.0,
+     "next12": 48180.177,
+     "change": -1145.823,
+     "pct": -0.023
+    },
+    {
+     "Region": "Latin America",
+     "Product_Family": "Electrical Assemblies",
+     "last12": 27231.0,
+     "next12": 26235.89,
+     "change": -995.11,
+     "pct": -0.037
+    },
+    {
+     "Region": "Asia Pacific",
+     "Product_Family": "Chassis & Structural",
+     "last12": 45376.0,
+     "next12": 44424.508,
+     "change": -951.492,
+     "pct": -0.021
+    },
+    {
+     "Region": "Latin America",
+     "Product_Family": "Precision Machined Parts",
+     "last12": 45529.0,
+     "next12": 44578.417,
+     "change": -950.583,
+     "pct": -0.021
+    },
+    {
+     "Region": "India",
+     "Product_Family": "Hydraulic Systems",
+     "last12": 37498.0,
+     "next12": 36559.286,
+     "change": -938.714,
+     "pct": -0.025
+    },
+    {
+     "Region": "Europe",
+     "Product_Family": "Thermal Management",
+     "last12": 49239.0,
+     "next12": 48368.224,
+     "change": -870.776,
+     "pct": -0.018
+    },
+    {
+     "Region": "Asia Pacific",
+     "Product_Family": "Thermal Management",
+     "last12": 45563.0,
+     "next12": 44719.007,
+     "change": -843.993,
+     "pct": -0.019
+    },
+    {
+     "Region": "India",
+     "Product_Family": "Precision Machined Parts",
+     "last12": 46632.0,
+     "next12": 45820.472,
+     "change": -811.528,
+     "pct": -0.017
+    },
+    {
+     "Region": "Middle East & Africa",
+     "Product_Family": "Powertrain Components",
+     "last12": 20679.0,
+     "next12": 20012.506,
+     "change": -666.494,
+     "pct": -0.032
+    },
+    {
+     "Region": "Latin America",
+     "Product_Family": "Thermal Management",
+     "last12": 44236.0,
+     "next12": 43603.069,
+     "change": -632.931,
+     "pct": -0.014
+    },
+    {
+     "Region": "Europe",
+     "Product_Family": "Precision Machined Parts",
+     "last12": 50423.0,
+     "next12": 49820.047,
+     "change": -602.953,
+     "pct": -0.012
+    },
+    {
+     "Region": "North America",
+     "Product_Family": "Brake & Safety Systems",
+     "last12": 63268.0,
+     "next12": 62727.221,
+     "change": -540.779,
+     "pct": -0.009
+    },
+    {
+     "Region": "North America",
+     "Product_Family": "Electrical Assemblies",
+     "last12": 30329.0,
+     "next12": 29916.21,
+     "change": -412.79,
+     "pct": -0.014
+    },
+    {
+     "Region": "North America",
+     "Product_Family": "Chassis & Structural",
+     "last12": 45326.0,
+     "next12": 45015.169,
+     "change": -310.831,
+     "pct": -0.007
+    },
+    {
+     "Region": "India",
+     "Product_Family": "Electrical Assemblies",
+     "last12": 30606.0,
+     "next12": 30387.737,
+     "change": -218.263,
+     "pct": -0.007
+    },
+    {
+     "Region": "Asia Pacific",
+     "Product_Family": "Electrical Assemblies",
+     "last12": 32127.0,
+     "next12": 32037.887,
+     "change": -89.113,
+     "pct": -0.003
+    },
+    {
+     "Region": "India",
+     "Product_Family": "Thermal Management",
+     "last12": 46656.0,
+     "next12": 46650.78,
+     "change": -5.22,
+     "pct": -0.0
+    },
+    {
+     "Region": "Middle East & Africa",
+     "Product_Family": "Electrical Assemblies",
+     "last12": 16110.0,
+     "next12": 16184.027,
+     "change": 74.027,
+     "pct": 0.005
+    },
+    {
+     "Region": "Middle East & Africa",
+     "Product_Family": "Hydraulic Systems",
+     "last12": 17027.0,
+     "next12": 17126.275,
+     "change": 99.275,
+     "pct": 0.006
+    },
+    {
+     "Region": "Asia Pacific",
+     "Product_Family": "Brake & Safety Systems",
+     "last12": 58521.0,
+     "next12": 58664.293,
+     "change": 143.293,
+     "pct": 0.002
+    },
+    {
+     "Region": "Europe",
+     "Product_Family": "Chassis & Structural",
+     "last12": 54235.0,
+     "next12": 54411.017,
+     "change": 176.017,
+     "pct": 0.003
+    },
+    {
+     "Region": "Middle East & Africa",
+     "Product_Family": "Chassis & Structural",
+     "last12": 24900.0,
+     "next12": 25299.427,
+     "change": 399.427,
+     "pct": 0.016
+    },
+    {
+     "Region": "Middle East & Africa",
+     "Product_Family": "Precision Machined Parts",
+     "last12": 23375.0,
+     "next12": 23784.366,
+     "change": 409.366,
+     "pct": 0.018
+    },
+    {
+     "Region": "Latin America",
+     "Product_Family": "Chassis & Structural",
+     "last12": 43235.0,
+     "next12": 43713.215,
+     "change": 478.215,
+     "pct": 0.011
+    },
+    {
+     "Region": "India",
+     "Product_Family": "Brake & Safety Systems",
+     "last12": 57537.0,
+     "next12": 58035.077,
+     "change": 498.077,
+     "pct": 0.009
+    },
+    {
+     "Region": "Middle East & Africa",
+     "Product_Family": "Brake & Safety Systems",
+     "last12": 31061.0,
+     "next12": 31825.214,
+     "change": 764.214,
+     "pct": 0.025
+    },
+    {
+     "Region": "Middle East & Africa",
+     "Product_Family": "Thermal Management",
+     "last12": 22323.0,
+     "next12": 23091.748,
+     "change": 768.748,
+     "pct": 0.034
+    },
+    {
+     "Region": "India",
+     "Product_Family": "Chassis & Structural",
+     "last12": 48601.0,
+     "next12": 49457.738,
+     "change": 856.738,
+     "pct": 0.018
+    },
+    {
+     "Region": "Europe",
+     "Product_Family": "Brake & Safety Systems",
+     "last12": 56366.0,
+     "next12": 57347.109,
+     "change": 981.109,
+     "pct": 0.017
+    },
+    {
+     "Region": "Latin America",
+     "Product_Family": "Brake & Safety Systems",
+     "last12": 52940.0,
+     "next12": 54264.295,
+     "change": 1324.295,
+     "pct": 0.025
+    }
+   ]
+  },
+  "action": "Move capacity and sales effort toward the top gainers; check the decliners for lost accounts before cutting.",
+  "impact_usd": 37006105.51134324,
+  "impact_label": "Revenue change next 12 vs last 12 months"
+ }
+]
