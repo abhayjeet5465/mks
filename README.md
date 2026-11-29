@@ -9,7 +9,7 @@ for every row of `test.csv` (2026-11 → 2028-05) and serves a Streamlit dashboa
 ![Executive overview](docs/screenshots/overview.png)
 
 **Deck:** [docs/deck.pdf](docs/deck.pdf) (10 slides, generated from `outputs/` by `notebooks/make_deck.py`).
-**Video:** to be added. **Live app:** to be added after Streamlit Community Cloud deploy.
+**Live app:** https://celeris-demand.streamlit.app/ · **Video:** to be added.
 
 ## Results (rolling-origin backtest, 19-month horizon)
 
